@@ -1,40 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# Next.js Portfolio — Martin Ndegwa
 
-## Getting Started
+A portfolio site built with Next.js (Pages Router), showcasing skills, real projects, and contact info.
 
-First, run the development server:
+## Running locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+```bash
+npm run build   # production build
+npm start       # serve the production build
+```
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
+## What's here
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+- **Routing** — file-based routing via the Pages Router: `pages/index.js`, `pages/about.js`, `pages/projects.js`, `pages/contact.js`. `components/Navbar.js` uses `next/link` and highlights the active route via `useRouter().pathname`.
+- **Styling** — CSS Modules throughout (`styles/*.module.css`, `components/*.module.css`), plus a small `globals.css` for resets/variables/the `.container` utility.
+- **Images** — `next/image` for the profile picture on the home page and each project thumbnail on the Projects page. Remote images are served from `placehold.co`, allow-listed in `next.config.mjs` via `images.remotePatterns`.
+- **Server-side rendering** — `pages/projects.js` exports `getServerSideProps`, which runs on the server on every request (not at build time). The page displays the exact server timestamp from that request; reload the page and the timestamp changes, which is the concrete proof it's SSR rather than static generation.
+- **Projects page** — links out to the real, live GitHub repos for six projects actually built and pushed during this project's checkpoint series (movie app with routing, Redux to-do, localStorage to-do, FIFA player cards, a Slack bot, and a JS→TS conversion).
+- **Contact page** — client-side validated form (name/email/message required, email format checked). No backend is wired up — submitting just confirms locally that validation passed. To make it actually send messages, add a `pages/api/contact.js` API route (e.g. using Resend, Nodemailer, or a form service like Formspree) and POST to it from the form's `handleSubmit`.
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deployment
 
-## Learn More
+This wasn't deployed as part of building it — that requires an account on a hosting platform (Vercel, Netlify, etc.), which is a decision/credential only you can provide. The project is deploy-ready as-is:
 
-To learn more about Next.js, take a look at the following resources:
+1. Push this repo to GitHub (already done).
+2. On [vercel.com](https://vercel.com), "Import Project" → select this repo → deploy. Vercel auto-detects Next.js and needs no configuration.
+3. Alternatively: `npm run build && npm start` works on any Node host, or use `next export`-style static hosting if you remove `getServerSideProps` (the Projects page's SSR demo specifically requires a Node server, not static hosting, since it needs to run code per-request).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
+## Notes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+- Built and scaffolded with Next.js 16.2.11. This version's own `AGENTS.md`/`CLAUDE.md` flagged that the framework has changed since older training data — the bundled docs under `node_modules/next/dist/docs/` were checked before writing any code (data fetching, routing, `_app.js`, and image config all confirmed consistent with what's used here).
